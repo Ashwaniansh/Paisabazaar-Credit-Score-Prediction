@@ -5,7 +5,9 @@ __pycache__/
 
 # Virtual Environment
 venv/
+Credit_score/
 .venv/
+env/
 
 # Jupyter temporary files
 .ipynb_checkpoints/
