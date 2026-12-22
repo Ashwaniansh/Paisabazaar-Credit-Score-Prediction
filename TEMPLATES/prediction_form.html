@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Details | Paisabazaar Credit Score Prediction</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        /* Navigation */
+        nav {
+            background: #142b4a;
+            padding: 17px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+        }
+
+        nav h2 {
+            margin: 0;
+            color: #ffffff;
+            font-size: 25px;
+            letter-spacing: -0.5px;
+        }
+
+        nav span {
+            color: #63d6c2;
+        }
+
+        .nav-tag {
+            color: #dbeafe;
+            font-size: 13px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: 38px auto;
+            padding: 35px 40px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.07);
+        }
+
+        .back {
+            display: inline-block;
+            color: #087e8b;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .back:hover {
+            color: #065e69;
+        }
+
+        .page-header {
+            border-bottom: 1px solid #e5eaf1;
+            padding-bottom: 23px;
+        }
+
+        h1 {
+            color: #142b4a;
+            margin: 0 0 10px;
+            font-size: 29px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .customer-badge {
+            display: inline-block;
+            background: #e7f7f5;
+            color: #087e8b;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        /* Sections */
+        .form-section {
+            margin-top: 30px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            border-bottom: 1px solid #e5eaf1;
+            padding-bottom: 13px;
+            margin-bottom: 22px;
+        }
+
+        .section-number {
+            background: #e7f7f5;
+            color: #087e8b;
+            height: 32px;
+            width: 32px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .section-heading h2 {
+            color: #142b4a;
+            font-size: 19px;
+            margin: 0;
+        }
+
+        .section-description {
+            color: #718096;
+            font-size: 13px;
+            margin: -10px 0 20px;
+            line-height: 1.6;
+        }
+
+        /* Input Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px 24px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 650;
+            color: #334155;
+            margin-bottom: 8px;
+            text-transform: capitalize;
+        }
+
+        input[type="number"],
+        select {
+            width: 100%;
+            min-height: 44px;
+            padding: 11px 13px;
+            border: 1px solid #d7e0eb;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #1e293b;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="number"]:focus,
+        select:focus {
+            border-color: #087e8b;
+            box-shadow: 0 0 0 3px rgba(8, 126, 139, 0.10);
+        }
+
+        input::placeholder {
+            color: #a0aec0;
+            font-size: 13px;
+        }
+
+        /* Loan Options */
+        .loan-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .loan-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px;
+            min-height: 51px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            font-size: 13px;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .loan-option:hover {
+            background: #edf9f8;
+            border-color: #63b8b5;
+        }
+
+        .loan-option input {
+            width: 16px;
+            height: 16px;
+            accent-color: #087e8b;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* Error */
+        .error {
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            color: #9f1239;
+            padding: 14px 16px;
+            border-radius: 9px;
+            margin: 22px 0;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Submit */
+        .submit-area {
+            margin-top: 35px;
+            padding-top: 24px;
+            border-top: 1px solid #e5eaf1;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #087e8b;
+            color: #ffffff;
+            border: none;
+            padding: 15px 22px;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #065e69;
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:focus-visible {
+            outline: 3px solid #63d6c2;
+            outline-offset: 3px;
+        }
+
+        .privacy-note {
+            text-align: center;
+            color: #8793a4;
+            font-size: 12px;
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            color: #8793a4;
+            font-size: 12px;
+            padding: 0 15px 28px;
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            nav {
+                padding: 16px 5%;
+            }
+
+            .nav-tag {
+                display: none;
+            }
+
+            .container {
+                margin: 18px 12px;
+                padding: 23px 18px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .form-grid,
+            .loan-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2 {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>Paisa<span>baazaar</span></h2>
+    <div class="nav-tag">Credit Score Prediction System</div>
+</nav>
+
+<main class="container">
+
+    <a href="/" class="back">← Back to Dashboard</a>
+
+    <div class="page-header">
+
+        <div class="customer-badge">
+            {% if customer_type == "new" %}
+                NEW CUSTOMER
+            {% else %}
+                EXISTING CUSTOMER
+            {% endif %}
+        </div>
+
+        <h1>
+            {% if customer_type == "new" %}
+                New Customer Prediction
+            {% else %}
+                Existing Customer Prediction
+            {% endif %}
+        </h1>
+
+        <p class="subtitle">
+            {% if customer_type == "new" %}
+                Enter the customer's financial and credit profile to estimate their credit score.
+            {% else %}
+                Enter the customer's current financial and credit information to estimate their next-month credit score.
+            {% endif %}
+        </p>
+
+    </div>
+
+    {% if error %}
+        <div class="error" role="alert">
+            <strong>Input Error:</strong> {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+
+        <!-- Financial Information -->
+        <section class="form-section">
+
+            <div class="section-heading">
+                <div class="section-number">01</div>
+                <h2>Financial Information</h2>
+            </div>
+
+            <p class="section-description">
+                Provide the customer's income, account details and financial information.
+            </p>
+
+            <div class="form-grid">
+
+                {% for column in numeric_columns %}
+
+                <div class="field">
+
+                    <label for="{{ column }}">
+                        {{ column.replace("_", " ") }}
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        id="{{ column }}"
+                        name="{{ column }}"
+                        placeholder="Enter {{ column.replace('_', ' ') }}"
+                        required
+                    >
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- Credit Information -->
+        <section class="form-section">
+
+            <div class="section-heading">
+                <div class="section-number">02</div>
+                <h2>Credit and Payment Information</h2>
+            </div>
+
+            <p class="section-description">
+                Select the appropriate credit mix, payment status and payment behaviour.
+            </p>
+
+            <div class="form-grid">
+
+                {% for column in categorical_columns %}
+
+                <div class="field">
+
+                    <label for="{{ column }}">
+                        {{ column.replace("_", " ") }}
+                    </label>
+
+                    <select
+                        id="{{ column }}"
+                        name="{{ column }}"
+                        required
+                    >
+
+                        <option value="">Select an option</option>
+
+                        {% for option in category_options[column] %}
+
+                        <option value="{{ option }}">{{ option }}</option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- Loan Information -->
+        <section class="form-section">
+
+            <div class="section-heading">
+                <div class="section-number">03</div>
+                <h2>Loan Information</h2>
+            </div>
+
+            <p class="section-description">
+                Select all applicable loan types. Choose No Data or Not Specified
+                only when that is the actual loan information.
+            </p>
+
+            <div class="loan-grid">
+
+                <label class="loan-option">
+                    <input type="checkbox" name="loan_types" value="Auto Loan">
+                    Auto Loan
+                </label>
+
+                <label class="loan-option">
+                    <input type="checkbox" name="loan_types" value="Credit-Builder Loan">
+                    Credit-Builder Loan
+                </label>
+
+                <label class="loan-option">
+                    <input type="checkbox" name="loan_types" value="Personal Loan">
+                    Personal Loan
+                </label>
+
+                <label class="loan-option">
+                    <input type="checkbox" name="loan_types" value="Debt Consolidation Loan">
+                    Debt Consolidation Loan
+                </label>
+
+                <label class="loan-option">
+                    <input type="checkbox" name="loan_types" value="Student Loan">
+                    Student Loan
+                </label>
+
+                <label class="loan-option">
+                    <input type="checkbox" name="loan_types" value="Payday Loan">
+                    Payday Loan
+                </label>
+
+                <label class="loan-option">
+                    <input type="checkbox" name="loan_types" value="Mortgage Loan">
+                    Mortgage Loan
+                </label>
+
+                <label class="loan-option">
+                    <input type="checkbox" name="loan_types" value="Home Equity Loan">
+                    Home Equity Loan
+                </label>
+
+                <label class="loan-option">
+                    <input type="checkbox" name="loan_types" value="No Data">
+                    No Data
+                </label>
+
+                <label class="loan-option">
+                    <input type="checkbox" name="loan_types" value="Not Specified">
+                    Not Specified
+                </label>
+
+            </div>
+
+        </section>
+
+        <!-- Submit -->
+        <div class="submit-area">
+
+            <button type="submit" class="submit-btn">
+                Predict Credit Score →
+            </button>
+
+            <p class="privacy-note">
+                Prediction is generated using the trained machine learning model.
+                Results are estimates and not an official credit bureau score.
+            </p>
+        </div>
+    </form>
+</main>
+<footer>
+    Paisabazaar Credit Score Prediction | Machine Learning Project
+</footer>
+</body>
+</html>

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Paisabazaar | Credit Score Prediction System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        /* Navigation */
+        nav {
+            background: #142b4a;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+        }
+
+        nav h2 {
+            color: white;
+            font-size: 25px;
+            letter-spacing: -0.5px;
+        }
+
+        nav span {
+            color: #63d6c2;
+        }
+
+        nav p {
+            color: #dbeafe;
+            font-size: 13px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 85px 20px 65px;
+            text-align: center;
+            background: linear-gradient(135deg, #eaf4fa, #f4f8fc);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: #dff5f1;
+            color: #087e8b;
+            padding: 9px 17px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            color: #142b4a;
+            font-size: 43px;
+            line-height: 1.25;
+            margin-bottom: 19px;
+        }
+
+        .hero h1 span {
+            color: #087e8b;
+        }
+
+        .hero p {
+            color: #64748b;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .hero-note {
+            margin-top: 25px;
+            color: #087e8b;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1100px;
+            margin: auto;
+            padding: 55px 20px 65px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-header h2 {
+            color: #142b4a;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Prediction Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 32px;
+            border-radius: 15px;
+            border: 1px solid #e5eaf1;
+            box-shadow: 0 6px 22px rgba(15,23,42,0.05);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(15,23,42,0.10);
+        }
+
+        .icon-box {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 13px;
+            background: #e7f7f5;
+            font-size: 28px;
+        }
+
+        .card h3 {
+            color: #142b4a;
+            font-size: 21px;
+            margin: 22px 0 12px;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.8;
+            min-height: 75px;
+            margin-bottom: 22px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #087e8b;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 650;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #065e69;
+        }
+
+        /* Project Highlights */
+        .highlights {
+            background: #142b4a;
+            padding: 48px 20px;
+        }
+
+        .highlights-inner {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .highlights h2 {
+            color: white;
+            text-align: center;
+            font-size: 25px;
+            margin-bottom: 35px;
+        }
+
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .highlight {
+            text-align: center;
+            padding: 22px 15px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 11px;
+        }
+
+        .highlight strong {
+            display: block;
+            color: #63d6c2;
+            font-size: 21px;
+            margin-bottom: 9px;
+        }
+
+        .highlight span {
+            color: #dbeafe;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Model Performance */
+        .performance {
+            max-width: 1000px;
+            margin: auto;
+            padding: 60px 20px;
+        }
+
+        .performance-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .performance-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+        }
+
+        .performance-card h3 {
+            color: #142b4a;
+            font-size: 17px;
+            margin-bottom: 20px;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 14px;
+        }
+
+        .metric:last-child {
+            border-bottom: none;
+        }
+
+        .metric span {
+            color: #64748b;
+        }
+
+        .metric strong {
+            color: #087e8b;
+        }
+
+        .performance-note {
+            color: #718096;
+            text-align: center;
+            font-size: 12px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: #142b4a;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: #dbeafe;
+            line-height: 1.7;
+        }
+
+        footer span {
+            color: #63d6c2;
+        }
+
+        /* Responsive */
+        @media(max-width: 700px) {
+            nav {
+                padding: 16px 5%;
+            }
+
+            nav p {
+                display: none;
+            }
+
+            .hero {
+                padding: 60px 18px 45px;
+            }
+
+            .hero h1 {
+                font-size: 31px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .cards,
+            .performance-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .highlight-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card p {
+                min-height: auto;
+            }
+
+            .section-header h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <h2>Paisa<span>baazaar</span></h2>
+        <p>Machine Learning Based Credit Analysis</p>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-tag">
+            INTELLIGENT CREDIT ANALYSIS
+        </div>
+
+        <h1>
+            Credit Score <span>Prediction System</span>
+        </h1>
+
+        <p>
+            An intelligent machine learning application designed to
+            predict customer credit score categories using financial
+            information, credit history and payment behaviour.
+            Explore data-driven credit score predictions through
+            two dedicated prediction workflows.
+        </p>
+
+        <div class="hero-note">
+            Powered by Machine Learning | Random Forest Classification
+        </div>
+
+    </section>
+
+    <!-- Prediction Options -->
+    <main class="main-content">
+
+        <div class="section-header">
+
+            <h2>Choose Your Prediction Type</h2>
+
+            <p>
+                Select the appropriate customer category to continue
+                with the credit score prediction process.
+            </p>
+
+        </div>
+
+        <section class="cards">
+
+            <!-- New Customer -->
+            <div class="card">
+
+                <div class="icon-box">👤</div>
+
+                <h3>New Customer Prediction</h3>
+
+                <p>
+                    Estimate the credit score category of a new customer
+                    using their financial details, banking information,
+                    credit mix and payment behaviour.
+                </p>
+
+                <a href="/predict/new" class="btn">
+                    Predict Credit Score →
+                </a>
+
+            </div>
+
+            <!-- Existing Customer -->
+            <div class="card">
+
+                <div class="icon-box">📊</div>
+
+                <h3>Existing Customer Prediction</h3>
+
+                <p>
+                    Estimate an existing customer's next-month credit
+                    score category using their current financial and
+                    credit-related profile.
+                </p>
+
+                <a href="/predict/existing" class="btn">
+                    Predict Next Month →
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Project Highlights -->
+    <section class="highlights">
+
+        <div class="highlights-inner">
+
+            <h2>Project Highlights</h2>
+
+            <div class="highlight-grid">
+
+                <div class="highlight">
+                    <strong>100,000</strong>
+                    <span>Customer-month records used for model development</span>
+                </div>
+
+                <div class="highlight">
+                    <strong>3 Classes</strong>
+                    <span>Good, Standard and Poor credit score categories</span>
+                </div>
+
+                <div class="highlight">
+                    <strong>Random Forest</strong>
+                    <span>Machine learning classification algorithm</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Model Performance -->
+    <section class="performance">
+
+        <div class="section-header">
+
+            <h2>Model Performance</h2>
+
+            <p>
+                Evaluation results on held-out test datasets.
+            </p>
+
+        </div>
+
+        <div class="performance-grid">
+
+            <div class="performance-card">
+
+                <h3>New Customer Model</h3>
+
+                <div class="metric">
+                    <span>Accuracy</span>
+                    <strong>70.00%</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Macro Precision</span>
+                    <strong>67.86%</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Macro Recall</span>
+                    <strong>72.36%</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Macro F1-Score</span>
+                    <strong>68.99%</strong>
+                </div>
+
+            </div>
+
+            <div class="performance-card">
+
+                <h3>Existing Customer Model</h3>
+
+                <div class="metric">
+                    <span>Accuracy</span>
+                    <strong>68.56%</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Macro Precision</span>
+                    <strong>66.29%</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Macro Recall</span>
+                    <strong>69.94%</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Macro F1-Score</span>
+                    <strong>67.44%</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="performance-note">
+            Metrics are based on held-out test data. Existing customer
+            evaluation uses a customer-grouped random holdout, not a
+            chronological future-period test. Performance may vary
+            on new real-world customer data.
+        </p>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            <span>Paisabazaar Credit Score Prediction</span>
+            | Machine Learning Project
+        </p>
+
+        <p>
+            Developed as part of the Data Science with AI Internship.
+        </p>
+
+    </footer>
+
+</body>
+</html>

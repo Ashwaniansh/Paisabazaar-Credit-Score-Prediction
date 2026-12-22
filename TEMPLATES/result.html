@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Credit Score Analysis | Paisabazaar</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        /* Navigation */
+        nav {
+            background: #142b4a;
+            padding: 17px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+        }
+
+        nav h2 {
+            margin: 0;
+            color: white;
+            font-size: 25px;
+        }
+
+        nav span {
+            color: #63d6c2;
+        }
+
+        .nav-tag {
+            color: #dbeafe;
+            font-size: 13px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 38px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(15,23,42,0.07);
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e5eaf1;
+        }
+
+        .success-icon {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #e7f7f0;
+            color: #16834a;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: #142b4a;
+            margin: 0 0 12px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            margin-top: 16px;
+            background: #e7f7f5;
+            color: #087e8b;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* Prediction Result */
+        .prediction-card {
+            margin-top: 30px;
+            padding: 32px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 13px;
+            background: #f8fafc;
+            text-align: center;
+        }
+
+        .prediction-label {
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .prediction-value {
+            font-size: 42px;
+            font-weight: 750;
+            margin-top: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .good {
+            color: #16834a;
+        }
+
+        .standard {
+            color: #c18a12;
+        }
+
+        .poor {
+            color: #d43b3b;
+        }
+
+        .result-description {
+            margin-top: 12px;
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Probability Section */
+        .probability-section {
+            margin-top: 35px;
+        }
+
+        .section-title {
+            color: #142b4a;
+            font-size: 20px;
+            margin: 0 0 9px;
+        }
+
+        .section-description {
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .probability-item {
+            margin-bottom: 24px;
+        }
+
+        .probability-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 650;
+            color: #334155;
+        }
+
+        .progress {
+            height: 13px;
+            background: #e9eef4;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .bar {
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+
+        .good-bar {
+            background: #16a34a;
+        }
+
+        .standard-bar {
+            background: #e4a52b;
+        }
+
+        .poor-bar {
+            background: #dc4545;
+        }
+
+        /* Explanation */
+        .info-card {
+            margin-top: 30px;
+            padding: 18px 20px;
+            background: #eff8fa;
+            border-left: 4px solid #087e8b;
+            border-radius: 8px;
+        }
+
+        .info-card h3 {
+            color: #142b4a;
+            font-size: 15px;
+            margin: 0 0 8px;
+        }
+
+        .info-card p {
+            color: #526579;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .disclaimer {
+            margin-top: 23px;
+            color: #718096;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 32px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+            padding: 13px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 650;
+            background: #087e8b;
+            color: white;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background: #065e69;
+            transform: translateY(-1px);
+        }
+
+        .btn.secondary {
+            background: #142b4a;
+        }
+
+        .btn.secondary:hover {
+            background: #203d63;
+        }
+
+        footer {
+            text-align: center;
+            color: #8793a4;
+            font-size: 12px;
+            padding: 10px 15px 28px;
+        }
+
+        /* Responsive */
+        @media(max-width: 650px) {
+            nav {
+                padding: 16px 5%;
+            }
+
+            .nav-tag {
+                display: none;
+            }
+
+            .container {
+                margin: 20px 12px;
+                padding: 24px 18px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .prediction-value {
+                font-size: 34px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>Paisa<span>baazaar</span></h2>
+    <div class="nav-tag">Credit Score Prediction System</div>
+</nav>
+
+<main class="container">
+
+    <!-- Header -->
+    <div class="header">
+
+        <div class="success-icon">✓</div>
+
+        <h1>Prediction Completed!</h1>
+
+        <p class="subtitle">
+            {{ prediction_title }}
+        </p>
+
+        <div class="status-badge">
+            MACHINE LEARNING ANALYSIS
+        </div>
+
+    </div>
+
+    <!-- Predicted Result -->
+    <section class="prediction-card">
+
+        <div class="prediction-label">
+            Predicted Credit Score Category
+        </div>
+
+        <div class="prediction-value {{ prediction|lower }}">
+            {{ prediction }}
+        </div>
+
+        <p class="result-description">
+            The machine learning model has generated
+            the predicted credit score category.
+        </p>
+
+    </section>
+
+    <!-- Probability Distribution -->
+    <section class="probability-section">
+
+        <h2 class="section-title">
+            Prediction Probability Distribution
+        </h2>
+
+        <p class="section-description">
+            The following percentages show the model's
+            predicted probability for each credit score category.
+        </p>
+
+        {% for category in ["Good", "Standard", "Poor"] %}
+
+        <div class="probability-item">
+
+            <div class="probability-heading">
+
+                <span>{{ category }} Credit Score</span>
+
+                <span>
+                    {{ "%.2f"|format(probabilities[category]) }}%
+                </span>
+
+            </div>
+
+            <div
+                class="progress"
+                role="img"
+                aria-label="{{ category }} predicted probability: {{ '%.2f'|format(probabilities[category]) }} percent"
+            >
+
+                <div
+                    class="bar {{ category|lower }}-bar"
+                    style="width: {{ probabilities[category] }}%;">
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+    <!-- Information -->
+    <section class="info-card">
+
+        <h3>Understanding Your Prediction</h3>
+
+        <p>
+            This result is generated by a trained Random Forest
+            classification model using the customer's financial,
+            credit and payment-related information. The probability
+            distribution represents the model's estimated class
+            probabilities and should not be interpreted as guaranteed
+            financial risk or calibrated certainty.
+        </p>
+
+    </section>
+
+    <p class="disclaimer">
+        <strong>Disclaimer:</strong>
+        This application is developed for educational and
+        machine learning demonstration purposes. The predicted
+        category is an estimate and does not represent an official
+        credit bureau score or financial recommendation.
+    </p>
+
+    <!-- Navigation -->
+    <div class="buttons">
+
+        <a href="/" class="btn secondary">
+            ← Back to Home
+        </a>
+
+        <a
+            href="{{ '/predict/new' if 'New Customer' in prediction_title else '/predict/existing' }}"
+            class="btn"
+        >
+            Predict Again →
+        </a>
+
+    </div>
+
+</main>
+
+<footer>
+    Paisabazaar Credit Score Prediction | Machine Learning Project
+</footer>
+
+</body>
+</html>

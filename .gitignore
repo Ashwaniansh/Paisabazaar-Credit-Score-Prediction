@@ -2,30 +2,32 @@
 # Python cache
 __pycache__/
 *.py[cod]
+*$py.class
 
-# Virtual Environment
-venv/
+# Virtual environments
 Credit_score/
+venv/
 .venv/
-env/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
 
 # Jupyter temporary files
 .ipynb_checkpoints/
 
 # Private datasets
-DATA/RAW/
-DATA/PROCESSED/
+DATA/RAW/*
+DATA/PROCESSED/*
+!DATA/RAW/.gitkeep
+!DATA/PROCESSED/.gitkeep
 
-# Trained model files
-MODEL/*.pkl
-MODEL/*.joblib
-
-# Environment variables
-.env
-
-# VS Code settings
-.vscode/
-
-# System files
+# Logs and temporary files
+*.log
 .DS_Store
 Thumbs.db
+
+# Local databases
+*.sqlite3
+*.db
